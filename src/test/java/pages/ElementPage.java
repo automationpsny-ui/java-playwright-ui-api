@@ -89,23 +89,23 @@ public class ElementPage extends BaseClass {
     // 2. PRIVATE helper methods (only used inside this class)
     // =====================================================================
 
-    private void openElementsSection() {
+    private void helper_openElementsSection() {
         log.info("Opening the Elements section");
         page.getByText(ELEMENTS_TEXT).click();
     }
 
-    private void openMenu(int position) {
+    private void helper_openMenu(int position) {
         log.info("Opening menu item number {}", position);
         page.locator(MENU_ITEMS).nth(position).click();
     }
 
-    private void fillByPlaceholder(String placeholder, String value) {
+    private void helper_fillByPlaceholder(String placeholder, String value) {
         log.info("Typing '" + value + "' into " + placeholder);
         page.getByPlaceholder(placeholder).fill(value);
     }
 
     // A table cell with the given text, e.g. //td[text()='John']
-    private Locator tableCell(String text) {
+    private Locator helper_tableCell(String text) {
         return page.locator("//td[text()='" + text + "']");
     }
 
@@ -120,16 +120,16 @@ public class ElementPage extends BaseClass {
      */
     public void textBoxFunction(String fullName, String email,
                                 String currentAddress, String permanentAddress) {
-        openElementsSection();
+        helper_openElementsSection();
 
         // Check that we are on the right page (waits until the title matches)
         assertThat(page).hasTitle("demosite");
 
         // Fill the text box form with the data we received
-        openMenu(TEXT_BOX_MENU);
-        fillByPlaceholder(FULL_NAME_PLACEHOLDER, fullName);
-        fillByPlaceholder(EMAIL_PLACEHOLDER, email);
-        fillByPlaceholder(CURRENT_ADDRESS_PLACEHOLDER, currentAddress);
+        helper_openMenu(TEXT_BOX_MENU);
+        helper_fillByPlaceholder(FULL_NAME_PLACEHOLDER, fullName);
+        helper_fillByPlaceholder(EMAIL_PLACEHOLDER, email);
+        helper_fillByPlaceholder(CURRENT_ADDRESS_PLACEHOLDER, currentAddress);
         page.locator(PERMANENT_ADDRESS).fill(permanentAddress);
 
         Locator submitButton = page.locator(SUBMIT_BUTTON);
@@ -165,8 +165,8 @@ public class ElementPage extends BaseClass {
     }
 
     public void checkBoxTest() {
-        openElementsSection();
-        openMenu(CHECK_BOX_MENU);
+        helper_openElementsSection();
+        helper_openMenu(CHECK_BOX_MENU);
 
         Locator checkBox = page.locator(CHECKBOX);
 
@@ -185,8 +185,8 @@ public class ElementPage extends BaseClass {
     }
 
     public void radioButtonTest() {
-        openElementsSection();
-        openMenu(RADIO_BUTTON_MENU);
+        helper_openElementsSection();
+        helper_openMenu(RADIO_BUTTON_MENU);
 
         Locator yesRadio = page.locator(YES_RADIO);
         Locator impressiveRadio = page.locator(IMPRESSIVE_RADIO);
@@ -201,8 +201,8 @@ public class ElementPage extends BaseClass {
     }
 
     public void buttonsTest() {
-        openElementsSection();
-        openMenu(BUTTONS_MENU);
+        helper_openElementsSection();
+        helper_openMenu(BUTTONS_MENU);
 
         Locator buttons = page.locator(PRIMARY_BUTTONS);
 
@@ -220,8 +220,8 @@ public class ElementPage extends BaseClass {
     }
 
     public void clickOnRadioButton() {
-        openElementsSection();
-        openMenu(RADIO_BUTTON_MENU);
+        helper_openElementsSection();
+        helper_openMenu(RADIO_BUTTON_MENU);
 
         Locator yesButton = page.getByLabel(YES_LABEL);
         yesButton.click();
@@ -235,8 +235,8 @@ public class ElementPage extends BaseClass {
     }
 
     public void webTableTest() {
-        openElementsSection();
-        openMenu(WEB_TABLES_MENU);
+        helper_openElementsSection();
+        helper_openMenu(WEB_TABLES_MENU);
 
         // Check every column header with one loop
         for (String header : TABLE_HEADERS) {
@@ -255,8 +255,8 @@ public class ElementPage extends BaseClass {
 
     // The record is added to the table
     public void validateNewRecord() {
-        assertThat(tableCell("John")).isVisible();
-        assertThat(tableCell("Dow")).isVisible();
+        assertThat(helper_tableCell("John")).isVisible();
+        assertThat(helper_tableCell("Dow")).isVisible();
     }
 
     public void validateLinks() {
@@ -277,8 +277,8 @@ public class ElementPage extends BaseClass {
      * (Clicking would not work here anyway: BaseClass.blockAds() blocks every site except demoqa.)
      */
     public void validateValidAndBrokenLinks() {
-        openElementsSection();
-        openMenu(BROKEN_LINKS_MENU);
+        helper_openElementsSection();
+        helper_openMenu(BROKEN_LINKS_MENU);
 
         // Valid link -> should answer 200 OK
         String validUrl = page.getByText(VALID_LINK_TEXT).getAttribute("href");
@@ -292,4 +292,5 @@ public class ElementPage extends BaseClass {
         log.info("Broken link " + brokenUrl + " -> status " + brokenResponse.status());
         Assert.assertTrue(brokenResponse.status() >= 400, "Broken link should answer with an error status");
     }
+
 }

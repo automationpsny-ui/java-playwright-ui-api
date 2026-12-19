@@ -13,6 +13,7 @@
         <classes>
             <class name="tests.ElementSectionTest"/>
             <class name="tests.DownloadUploadTest"/>
+            <class name="tests.DroppableTest"/>
         </classes>
     </test>
 
