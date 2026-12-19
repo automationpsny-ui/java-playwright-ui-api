@@ -1,0 +1,23 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+    SMOKE suite: only tests marked  @Test(groups = "smoke")
+    A quick check that the most important features still work.
+
+    Run it with:   mvn test -DsuiteXmlFile=testng-smoke.xml
+    In IntelliJ:   right-click this file > Run
+-->
+<suite name="DemoQA - Smoke" verbose="1">
+
+    <test name="Smoke UI Tests">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="tests.ElementSectionTest"/>
+            <class name="tests.DownloadUploadTest"/>
+        </classes>
+    </test>
+
+</suite>

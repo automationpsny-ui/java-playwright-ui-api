@@ -1,0 +1,2 @@
+This file is used by DownloadUploadTest.uploadFileTest.
+It is uploaded to https://demoqa.com/upload-download

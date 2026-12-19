@@ -1,0 +1,12 @@
+target/
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Files created by test runs
+traces/
+logs/
+reports/
+screenshots/
+downloads/
